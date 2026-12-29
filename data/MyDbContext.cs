@@ -15,10 +15,14 @@ namespace ElyazidBOUCHRA_MVC.data
         public DbSet<Order> Orders => Set<Order>();
         //public DbSet<User> Users => Set<User>();
         public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+        public DbSet<CartItem> CartItems => Set<CartItem>();
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
-            base.OnModelCreating(builder);
-            // votre configuration existante
+            base.OnModelCreating(builder);   // indispensable avec Identity
+            builder.Entity<CartItem>()
+                .HasIndex(c => new { c.UserId, c.ProductId })
+                .IsUnique();
         }
     }
 }

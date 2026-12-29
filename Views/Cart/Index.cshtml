@@ -1,0 +1,50 @@
+﻿@model ElyazidBOUCHRA_MVC.Models.CartViewModel
+@{
+    ViewData["Title"] = "Mon panier";
+}
+
+<h2>Mon panier</h2>
+
+@if (TempData["Message"] is string message)
+{
+    <div class="alert alert-warning">@message</div>
+}
+
+@if (!Model.Items.Any())
+{
+    <p>Votre panier est vide.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr><th></th><th>Produit</th><th>Prix</th><th>Quantité</th><th>Sous-total</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td><img src="@item.Thumbnail" alt="@item.Title" width="60" /></td>
+                    <td>@item.Title</td>
+                    <td>@item.Price.ToString("0.00") $</td>
+                    <td>
+                        <form asp-controller="Cart" asp-action="Update" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <input type="number" name="quantity" value="@item.Quantity" min="0" max="99" class="form-control" style="width:80px" />
+                            <button type="submit" class="btn btn-sm btn-outline-primary">OK</button>
+                        </form>
+                    </td>
+                    <td>@item.SubTotal.ToString("0.00") $</td>
+                    <td>
+                        <form asp-controller="Cart" asp-action="Remove" method="post">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4 class="text-end">Total : @Model.Total.ToString("0.00") $</h4>
+}

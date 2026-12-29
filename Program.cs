@@ -24,6 +24,9 @@ builder.Services.ConfigureApplicationCookie(o =>
     o.AccessDeniedPath = "/Account/AccessDenied";
 });
 
+builder.Services.AddHttpClient("dummyjson", c =>
+    c.BaseAddress = new Uri("https://dummyjson.com/"));
+
 var app = builder.Build();
 
 

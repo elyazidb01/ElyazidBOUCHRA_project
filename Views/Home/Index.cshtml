@@ -9,6 +9,9 @@
     <a asp-controller="Products" asp-action="Index" class="btn btn-primary btn-lg">
         Voir tous les produits
     </a>
+    <a asp-controller="Cart" asp-action="Index" class="btn btn-outline-light btn-lg">
+        Mon panier
+    </a>
 </div>
 
 <h2 class="h4 mb-3">Catégories</h2>
@@ -27,10 +30,17 @@
         <div class="col-6 col-md-3 mb-4">
             <div class="card h-100">
                 <img src="@p.Thumbnail" class="card-img-top" alt="@p.Title" />
-                <div class="card-body">
+                <div class="card-body d-flex flex-column">
                     <h5 class="card-title">@p.Title</h5>
                     <p class="text-muted">@p.Category</p>
                     <strong>@p.Price.ToString("0.00") $</strong>
+
+                    <form asp-controller="Cart" asp-action="Add" method="post" class="mt-auto pt-2">
+                        <input type="hidden" name="productId" value="@p.Id" />
+                        <button type="submit" class="btn btn-primary btn-sm w-100">
+                            Ajouter au panier
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>

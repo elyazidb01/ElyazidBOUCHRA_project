@@ -40,7 +40,7 @@ public static class ProductSeeder
             db.Products.Add(new Product
             {
                 Name = p.Title,   // la colonne obligatoire qui manquait
-                Title = p.Title,
+                //Title = p.Title,
                 Description = p.Description,
                 Price = p.Price,
                 Stock = p.Stock,
